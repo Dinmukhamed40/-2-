@@ -1,0 +1,13 @@
+<%- include('partials/header') %>
+
+<h2>Список студентов</h2>
+
+<% if (students.length === 0) { %>
+  <p>Список пуст.</p>
+<% } %>
+
+<% students.forEach(function (s) { %>
+  <%- include('partials/studentCard', { s: s, base: base, gpaLevel: gpaLevel }) %>
+<% }); %>
+
+<%- include('partials/footer') %>

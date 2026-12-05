@@ -1,0 +1,20 @@
+<%- include('partials/header') %>
+
+<h2><%= student.name %> <%= student.surname %></h2>
+
+<p>Специальность: <%= student.specialty %></p>
+<p>Курс: <%= student.course %>, возраст: <%= student.age %></p>
+<p>Email: <%= student.email %></p>
+<p>GPA: <%= student.gpa %> (<%= gpaLevel(student.gpa) %>)</p>
+<p>Предметы: <%= (student.subjects || []).join(', ') %></p>
+
+<h3>Навыки</h3>
+<ul>
+  <% (student.skills || []).forEach(function (skill, i) { %>
+    <li><%= i %>. <%= skill %></li>
+  <% }); %>
+</ul>
+
+<a href="<%= base %>/students">Назад к списку</a>
+
+<%- include('partials/footer') %>

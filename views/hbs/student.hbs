@@ -1,0 +1,16 @@
+<h2>{{student.name}} {{student.surname}}</h2>
+
+<p>Специальность: {{student.specialty}}</p>
+<p>Курс: {{student.course}}, возраст: {{student.age}}</p>
+<p>Email: {{student.email}}</p>
+<p>GPA: {{student.gpa}} ({{gpaLevel student.gpa}})</p>
+<p>Предметы: {{join student.subjects}}</p>
+
+<h3>Навыки</h3>
+<ul>
+  {{#each student.skills}}
+    <li>{{@index}}. {{this}}</li>
+  {{/each}}
+</ul>
+
+<a href="{{base}}/students">Назад к списку</a>

@@ -1,0 +1,93 @@
+/* Тема Handlebars: блочный стиль, как в песочнице с кубиками */
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+body {
+  font-family: 'Press Start 2P', 'Courier New', monospace;
+  font-size: 12px;
+  line-height: 1.9;
+  color: #fff;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 15px 30px;
+  background-color: #6b4a2f;
+  background-image:
+    linear-gradient(45deg, rgba(0,0,0,.18) 25%, transparent 25%, transparent 75%, rgba(0,0,0,.18) 75%),
+    linear-gradient(45deg, rgba(0,0,0,.18) 25%, transparent 25%, transparent 75%, rgba(0,0,0,.18) 75%);
+  background-size: 48px 48px;
+  background-position: 0 0, 24px 24px;
+}
+
+/* верх страницы: трава сверху, земля снизу */
+header {
+  background: linear-gradient(to bottom, #5fb336 0, #5fb336 30px, #7a5230 30px, #7a5230 100%);
+  border: 4px solid #2b1d10;
+  border-top: none;
+  padding: 44px 18px 14px;
+  margin-bottom: 20px;
+  box-shadow: inset 0 -6px 0 rgba(0,0,0,.25);
+}
+
+header h1 {
+  font-size: 20px;
+  line-height: 1.5;
+  margin: 0 0 12px;
+  color: #fff;
+  text-shadow: 3px 3px 0 #3f3f3f;
+}
+header h1::before { content: '⛏️ '; }
+
+/* кнопки меню */
+nav a {
+  display: inline-block;
+  margin: 4px 4px 4px 0;
+  padding: 8px 12px;
+  font-size: 10px;
+  color: #fff;
+  text-decoration: none;
+  background: #8b8b8b;
+  border: 3px solid;
+  border-color: #d0d0d0 #373737 #373737 #d0d0d0;
+  text-shadow: 2px 2px 0 #3f3f3f;
+}
+nav a:hover { background: #6c78c8; }
+
+/* окно инвентаря */
+main {
+  background: #c6c6c6;
+  color: #3f3f3f;
+  border: 4px solid;
+  border-color: #fff #555 #555 #fff;
+  padding: 18px;
+}
+main h2 { font-size: 16px; line-height: 1.5; margin-top: 0; }
+main h3 { font-size: 12px; line-height: 1.6; }
+main a { color: #2a2ad4; }
+
+/* карточка как ячейка инвентаря */
+.card {
+  background: #8b8b8b;
+  color: #fff;
+  border: 4px solid;
+  border-color: #373737 #fff #fff #373737;
+  padding: 8px 16px;
+  margin: 16px 0;
+  text-shadow: 2px 2px 0 #3f3f3f;
+  transition: transform .1s;
+}
+.card:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 5px 5px 0 #373737;
+}
+.card a { color: #ffff55; }
+.card p { margin: 6px 0; }
+
+footer {
+  margin-top: 20px;
+  padding: 12px;
+  text-align: center;
+  font-size: 10px;
+  color: #aaa;
+  background: #1b1b1b;
+  border: 4px solid #000;
+}
+footer::before { content: '🧱 '; }

@@ -1,0 +1,12 @@
+extends layout
+
+block content
+  include mixins/studentCard
+  h2 Добро пожаловать
+  p= 'Страница сделана на ' + engine + '. Всего студентов: ' + count + '.'
+
+  if best
+    h3 Лучший студент
+    +studentCard(best)
+  else
+    p Студентов пока нет.

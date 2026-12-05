@@ -1,0 +1,6 @@
+mixin studentCard(s)
+  .card
+    h3
+      a(href=base + '/students/' + s.id)= s.name + ' ' + (s.surname || '')
+    p= String(s.specialty).toUpperCase() + ', курс ' + s.course
+    p= 'GPA: ' + s.gpa + ' (' + gpaLevel(s.gpa) + ')'

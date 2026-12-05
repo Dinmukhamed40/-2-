@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Express - Lab 5</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <h1>Лаба 5: Express</h1>
+  <p>Эта страница отдаётся как статический файл из папки public.</p>
+
+  <h2>Ссылки</h2>
+  <ul>
+    <li><a href="/text">Текст (res.send)</a></li>
+    <li><a href="/about">HTML (res.send)</a></li>
+    <li><a href="/api/info">JSON (res.json)</a></li>
+    <li><a href="/old-about">Переадресация 302 (/old-about)</a></li>
+    <li><a href="/moved">Переадресация 301 (/moved)</a></li>
+    <li><a href="/hello?name=Ali&surname=Nurlanov&age=20&year=3">Query-параметры (/hello)</a></li>
+    <li><a href="/search?q=node">Поиск (/search?q=node)</a></li>
+    <li><a href="/form">Форма (POST)</a></li>
+    <li><a href="/users/5">Параметр маршрута (/users/5)</a></li>
+    <li><a href="/courses/3/subjects/Database">Два параметра маршрута</a></li>
+    <li><a href="/students">Router: список студентов (JSON)</a></li>
+    <li><a href="/students/4">Router: студент с id = 4</a></li>
+    <li><a href="/ajax.html">JSON и AJAX</a></li>
+    <li><a href="/not-found">Несуществующая страница (404)</a></li>
+  </ul>
+</body>
+</html>
