@@ -1,0 +1,10 @@
+extends layout
+
+block content
+  include mixins/studentCard
+  h2 Список студентов
+
+  each s in students
+    +studentCard(s)
+  else
+    p Список пуст.

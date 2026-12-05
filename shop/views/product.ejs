@@ -1,0 +1,39 @@
+<%- include('header') %>
+<div class="crumbs"><a href="/">Басты бет</a> / <a href="/?category=<%= product.category_id %>"><%= product.category_name %></a> / <%= product.name %></div>
+<div class="pd">
+  <div class="tile tone-<%= product.category_id % 6 + 1 %>" aria-hidden="true"><%= product.emoji || product.category_icon || '🛍️' %></div>
+  <div>
+    <span class="muted"><%= product.brand || '' %></span>
+    <h1><%= product.name %></h1>
+    <div class="rating"><% if (product.reviews_count) { %><span class="stars"><%= stars(product.avg_rating) %></span> <b><%= product.avg_rating %></b> · <a href="#reviews"><%= product.reviews_count %> пікір</a><% } else { %><a href="#reviews">Бірінші пікір қалдырыңыз</a><% } %></div>
+    <div class="price-row" style="margin:14px 0">
+      <span class="price" data-kzt="<%= product.price %>"><%= money(product.price) %></span>
+      <% if (product.old_price && product.old_price > product.price) { %><span class="old" data-kzt="<%= product.old_price %>"><%= money(product.old_price) %></span>
+        <span class="badge" style="background:var(--sale);color:#fff">-<%= Math.round((1 - product.price / product.old_price) * 100) %>%</span><% } %>
+    </div>
+    <p><%= product.description || 'Сипаттамасы жоқ' %></p>
+    <ul class="facts">
+      <li>Қоймада: <b><%= product.stock %> дана</b></li>
+      <li>Санат: <b><%= product.category_icon %> <%= product.category_name %></b></li>
+      <li>Артикул: <b><%= product.sku %></b></li>
+      <li>Жеткізу: <b>1–3 жұмыс күні</b> · Қайтару: <b>14 күн</b></li>
+    </ul>
+    <div class="row" style="align-items:center;max-width:460px">
+      <div class="qty" style="flex:0 0 auto;min-width:0"><button type="button" id="q-minus" aria-label="Азайту">−</button><input id="q" type="number" value="1" min="1" max="<%= product.stock %>" aria-label="Саны"><button type="button" id="q-plus" aria-label="Көбейту">+</button></div>
+      <button class="btn" id="add" data-add="<%= product.id %>" <%= product.stock === 0 || !product.is_active ? 'disabled' : '' %>><%= product.stock === 0 ? 'Таусылған' : 'Себетке қосу' %></button>
+      <button class="btn ghost" data-wish="<%= product.id %>" aria-label="Қалаулыларға қосу">♡ Қалаулы</button>
+    </div>
+    <p class="muted" style="margin-top:18px;font-size:.85rem">Деректер: <a href="/api/products/<%= product.id %>">JSON</a> · <a href="/api/products/<%= product.id %>?format=xml">XML</a></p>
+  </div>
+</div>
+
+<section id="reviews" class="panel" style="margin-top:26px" data-product="<%= product.id %>">
+  <h2 style="margin-top:0">Пікірлер</h2>
+  <div id="rev-root">Жүктелуде…</div>
+</section>
+
+<% if (similar.length) { %>
+<h2>Ұқсас тауарлар</h2>
+<div class="grid"><% similar.forEach(p => { %><%- include('partials/card', { p }) %><% }) %></div>
+<% } %>
+<%- include('footer') %>

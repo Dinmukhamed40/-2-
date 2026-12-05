@@ -1,0 +1,13 @@
+<%- include('partials/header') %>
+
+<h2>Добро пожаловать</h2>
+<p>Страница сделана на <%= engine %>. Всего студентов: <%= count %>.</p>
+
+<% if (best) { %>
+  <h3>Лучший студент</h3>
+  <%- include('partials/studentCard', { s: best, base: base, gpaLevel: gpaLevel }) %>
+<% } else { %>
+  <p>Студентов пока нет.</p>
+<% } %>
+
+<%- include('partials/footer') %>

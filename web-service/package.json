@@ -1,0 +1,40 @@
+{
+  "name": "student-web-service",
+  "version": "1.0.0",
+  "description": "Лабораторные 2-10: Node.js, HTTP, REST API, Express, View Engine, базы данных, валидация, аутентификация",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "express": "node app.js",
+    "dev:express": "nodemon --ignore students.json app.js",
+    "demo": "node lab2/demo.js",
+    "views": "node views-app.js",
+    "dev:views": "nodemon --ignore students.json --ext js,json,hbs,ejs,pug views-app.js",
+    "mongo": "node mongo-app.js",
+    "mongo:native": "node lab7/mongo-express-native.js",
+    "mysql": "node mysql-app.js",
+    "sequelize": "node sequelize-app.js",
+    "demo:mongo": "node lab7/mongo-native.js",
+    "demo:mysql": "node lab7/mysql-demo.js",
+    "auth": "node auth-app.js",
+    "dev:auth": "nodemon --ignore students.json auth-app.js"
+  },
+  "author": "Student Name",
+  "license": "ISC",
+  "devDependencies": {
+    "nodemon": "^3.1.0"
+  },
+  "dependencies": {
+    "express": "^5.2.1",
+    "ejs": "^7.0.2",
+    "hbs": "^4.4.0",
+    "pug": "^3.0.4",
+    "mongoose": "^9.11.4",
+    "mongodb": "^7.7.0",
+    "mysql2": "^3.24.6",
+    "sequelize": "^6.37.8",
+    "bcryptjs": "^2.4.3",
+    "jsonwebtoken": "^9.0.3"
+  }
+}

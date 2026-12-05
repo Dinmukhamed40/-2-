@@ -1,0 +1,18 @@
+<article class="card">
+  <% if (p.old_price && p.old_price > p.price) { %><span class="sale-badge">-<%= Math.round((1 - p.price / p.old_price) * 100) %>%</span><% } %>
+  <button class="heart" data-wish="<%= p.id %>" aria-label="Қалаулыларға қосу" title="Қалаулыларға қосу">♡</button>
+  <a class="tile tone-<%= p.category_id % 6 + 1 %>" href="/products/<%= p.id %>" aria-label="<%= p.name %>"><%= p.emoji || p.category_icon || '🛍️' %></a>
+  <div class="body">
+    <span class="brand"><%= p.brand || p.category_name %></span>
+    <h3><a href="/products/<%= p.id %>"><%= p.name %></a></h3>
+    <div class="rating"><% if (p.reviews_count) { %><span class="stars"><%= stars(p.avg_rating) %></span> <%= p.avg_rating %> (<%= p.reviews_count %>)<% } else { %>Пікір жоқ<% } %></div>
+    <% if (p.stock === 0) { %><span class="stock out">Таусылған</span>
+    <% } else if (p.stock <= 5) { %><span class="stock low">Тек <%= p.stock %> дана қалды</span>
+    <% } else { %><span class="stock ok">Қоймада бар</span><% } %>
+    <div class="price-row">
+      <span class="price" data-kzt="<%= p.price %>"><%= money(p.price) %></span>
+      <% if (p.old_price && p.old_price > p.price) { %><span class="old" data-kzt="<%= p.old_price %>"><%= money(p.old_price) %></span><% } %>
+    </div>
+    <button class="btn small block" data-add="<%= p.id %>" <%= p.stock === 0 ? 'disabled' : '' %>>Себетке</button>
+  </div>
+</article>

@@ -1,0 +1,17 @@
+extends layout
+
+block content
+  h2= student.name + ' ' + (student.surname || '')
+
+  p= 'Специальность: ' + student.specialty
+  p= 'Курс: ' + student.course + ', возраст: ' + student.age
+  p= 'Email: ' + student.email
+  p= 'GPA: ' + student.gpa + ' (' + gpaLevel(student.gpa) + ')'
+  p= 'Предметы: ' + (student.subjects || []).join(', ')
+
+  h3 Навыки
+  ul
+    each skill, i in (student.skills || [])
+      li= i + '. ' + skill
+
+  a(href=base + '/students') Назад к списку

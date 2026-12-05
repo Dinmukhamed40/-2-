@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title %> — дүкен.kz</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body data-page="<%= locals.page || '' %>">
+<div class="promo-bar">Қазақстан бойынша тегін жеткізу · Промокод <b>WELCOME10</b> = -10%</div>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="logo" href="/">дүкен<span>.kz</span></a>
+    <form class="search" action="/" method="get" role="search">
+      <input name="q" value="<%= locals.q || '' %>" placeholder="Тауар, бренд іздеу…" aria-label="Іздеу">
+      <button type="submit">Іздеу</button>
+    </form>
+    <select id="cur" class="cur" aria-label="Валюта" title="Валюта (курс — open.er-api.com)">
+      <option value="KZT">₸ KZT</option><option value="USD">$ USD</option><option value="EUR">€ EUR</option><option value="RUB">₽ RUB</option>
+    </select>
+    <nav class="nav">
+      <a href="/profile#wishlist" title="Қалаулылар">♡ <span>Қалаулы</span></a>
+      <a href="/orders" title="Тапсырыстар">📦 <span>Тапсырыстар</span></a>
+      <a href="/cart" title="Себет">🛒 <span>Себет</span> <b id="cart-count" hidden>0</b></a>
+      <span id="auth-slot"></span>
+    </nav>
+  </div>
+</header>
+<main class="wrap">

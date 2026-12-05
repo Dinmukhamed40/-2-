@@ -1,0 +1,57 @@
+<%- include('header') %>
+<% const filtered = q || catId || minPrice || maxPrice || inStock || sort !== 'id'; %>
+<% if (!filtered && page_no === 1) { %>
+<section class="hero">
+  <div>
+    <h1>Қазақстан бойынша жылдам жеткізу</h1>
+    <p>Электроника, киім, кітаптар және үйге арналған тауарлар. Ыңғайлы төлем, қауіпсіз тапсырыс.</p>
+    <span class="code">WELCOME10</span><span>алғашқы тапсырысқа -10%</span>
+  </div>
+  <div class="big" aria-hidden="true">🛍️</div>
+</section>
+<% } %>
+
+<nav class="cats" aria-label="Санаттар">
+  <a class="cat <%= !catId ? 'active' : '' %>" href="<%= qs({ category: null, page: null }) %>"><span class="ic">🧺</span><div><b>Барлығы</b><small><%= categories.reduce((s, c) => s + c.product_count, 0) %> тауар</small></div></a>
+  <% categories.forEach(c => { %>
+    <a class="cat <%= catId === c.id ? 'active' : '' %>" href="<%= qs({ category: c.id, page: null }) %>"><span class="ic"><%= c.icon %></span><div><b><%= c.name %></b><small><%= c.product_count %> тауар</small></div></a>
+  <% }) %>
+</nav>
+
+<div class="layout">
+  <aside class="filters panel">
+    <form id="filters" method="get" action="/">
+      <% if (q) { %><input type="hidden" name="q" value="<%= q %>"><% } %>
+      <% if (catId) { %><input type="hidden" name="category" value="<%= catId %>"><% } %>
+      <h3>Баға (₸)</h3>
+      <div class="row"><input type="number" min="0" name="min_price" placeholder="бастап" value="<%= minPrice %>" aria-label="Ең төмен баға"><input type="number" min="0" name="max_price" placeholder="дейін" value="<%= maxPrice %>" aria-label="Ең жоғары баға"></div>
+      <label class="check"><input type="checkbox" name="in_stock" value="1" <%= inStock ? 'checked' : '' %>> Тек қоймада бар</label>
+      <button class="btn block" type="submit">Қолдану</button>
+      <% if (filtered) { %><p style="text-align:center"><a href="/">Сүзгілерді тазалау</a></p><% } %>
+    </form>
+  </aside>
+
+  <section>
+    <div class="toolbar">
+      <div><% if (q) { %>«<b><%= q %></b>» бойынша: <% } %><b><%= total %></b> тауар табылды</div>
+      <label style="margin:0">Сұрыптау:
+        <select name="sort" form="filters" onchange="this.form.submit()" aria-label="Сұрыптау">
+          <% [['id','Әдепкі'],['popular','Танымалдары'],['rating','Рейтинг бойынша'],['price_asc','Арзандары алдымен'],['price_desc','Қымбаттары алдымен'],['newest','Жаңалары'],['name','А–Я']].forEach(o => { %>
+            <option value="<%= o[0] %>" <%= sort === o[0] ? 'selected' : '' %>><%= o[1] %></option>
+          <% }) %>
+        </select>
+      </label>
+    </div>
+    <% if (products.length) { %>
+      <div class="grid"><% products.forEach(p => { %><%- include('partials/card', { p }) %><% }) %></div>
+    <% } else { %>
+      <div class="empty panel"><div class="big">🔍</div><h2>Ештеңе табылмады</h2><p>Іздеу сөзін немесе сүзгілерді өзгертіп көріңіз.</p><a class="btn" href="/">Барлық тауарлар</a></div>
+    <% } %>
+    <% if (pages > 1) { %>
+      <nav class="pager" aria-label="Беттер">
+        <% for (let i = 1; i <= pages; i++) { %><% if (i === page_no) { %><span class="cur" aria-current="page"><%= i %></span><% } else { %><a href="<%= qs({ page: i }) %>"><%= i %></a><% } %><% } %>
+      </nav>
+    <% } %>
+  </section>
+</div>
+<%- include('footer') %>

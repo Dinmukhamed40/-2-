@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Аутентификация и авторизация</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 900px; margin: 20px auto; padding: 0 15px; }
+    h1 { margin-bottom: 4px; }
+    .row { display: flex; gap: 20px; flex-wrap: wrap; }
+    .box { border: 1px solid #ccc; border-radius: 8px; padding: 10px 14px; margin: 10px 0; flex: 1; min-width: 280px; }
+    input { display: block; margin: 6px 0; padding: 6px; width: 95%; }
+    button { padding: 6px 12px; margin: 4px 4px 4px 0; cursor: pointer; }
+    #status { padding: 8px 12px; background: #eef; border-radius: 6px; }
+    pre { background: #f4f4f4; padding: 10px; border-radius: 6px; white-space: pre-wrap; word-break: break-all; min-height: 120px; }
+  </style>
+</head>
+<body>
+  <h1>Аутентификация и авторизация</h1>
+  <p>Лабораторная работа 9-10: регистрация, вход, JWT-токен, роли admin и customer.</p>
+
+  <div id="status">Вы не вошли в систему</div>
+
+  <div class="row">
+    <div class="box">
+      <h3>Регистрация (POST /api/register)</h3>
+      <input id="regName" placeholder="Имя">
+      <input id="regEmail" placeholder="Email">
+      <input id="regPassword" type="password" placeholder="Пароль (от 8 символов, буква и цифра)">
+      <button id="btnRegister">Зарегистрироваться</button>
+    </div>
+
+    <div class="box">
+      <h3>Вход (POST /api/login)</h3>
+      <input id="loginEmail" placeholder="Email">
+      <input id="loginPassword" type="password" placeholder="Пароль">
+      <button id="btnLogin">Войти</button>
+      <button id="btnLogout">Выйти</button>
+    </div>
+  </div>
+
+  <div class="box">
+    <h3>Запросы</h3>
+    <button id="btnProfile">GET /api/profile (нужен токен)</button>
+    <button id="btnList">GET /api/students (все)</button>
+    <button id="btnToken">Показать токен</button>
+    <hr>
+    <b>Только admin:</b>
+    <input id="stName" placeholder="Имя студента">
+    <input id="stEmail" placeholder="Email студента">
+    <button id="btnAdd">POST /api/students (добавить)</button>
+    <input id="stId" placeholder="id студента для удаления">
+    <button id="btnDelete">DELETE /api/students/:id</button>
+  </div>
+
+  <h3>Ответ сервера</h3>
+  <pre id="output">Здесь появится ответ сервера</pre>
+
+  <script src="/auth.js"></script>
+</body>
+</html>

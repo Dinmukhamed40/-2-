@@ -1,0 +1,5 @@
+<div class="card">
+  <h3><a href="<%= base %>/students/<%= s.id %>"><%= s.name %> <%= s.surname %></a></h3>
+  <p><%= String(s.specialty).toUpperCase() %>, курс <%= s.course %></p>
+  <p>GPA: <%= s.gpa %> (<%= gpaLevel(s.gpa) %>)</p>
+</div>

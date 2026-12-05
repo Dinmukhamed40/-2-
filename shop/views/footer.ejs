@@ -1,0 +1,13 @@
+</main>
+<footer>
+  <div class="wrap cols">
+    <div><b style="color:#fff">дүкен.kz</b><br>Интернет-дүкен · СӨЖ №2<br>Node.js · Express · SQLite · JWT</div>
+    <div>Әзірлеушілерге<br><a href="/api-docs">Swagger құжаттамасы</a><br><a href="/api/products">REST API (JSON)</a></div>
+    <div>Валюта бағамы:<br>open.er-api.com</div>
+  </div>
+</footer>
+<div id="toasts" role="status" aria-live="polite"></div>
+<script src="/js/app.js"></script>
+<% (locals.scripts || []).forEach(function (s) { %><script src="/js/<%= s %>.js"></script>
+<% }) %></body>
+</html>
